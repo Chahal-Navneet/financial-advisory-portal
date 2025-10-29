@@ -1,0 +1,81 @@
+<div class="register-page-container">
+  <div class="register-form-section">
+    <h1>Set up your ID</h1>
+    <form (ngSubmit)="register()" autocomplete="off">
+      <!-- Personal Information -->
+      <mat-form-field appearance="outline">
+        <mat-label>First name</mat-label>
+        <input matInput [(ngModel)]="user.firstName" name="firstName" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Last name</mat-label>
+        <input matInput [(ngModel)]="user.lastName" name="lastName" required>
+      </mat-form-field>
+
+      <div class="dob-row">
+        <label class="dob-label">Date of birth</label>
+        <div class="dob-fields">
+          <mat-form-field appearance="outline" class="dob-day">
+            <mat-label>Day (dd)</mat-label>
+            <input matInput [(ngModel)]="user.dob_day" name="dob_day">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="dob-month">
+            <mat-label>Month</mat-label>
+            <mat-select [(ngModel)]="user.dob_month" name="dob_month">
+              <mat-option *ngFor="let month of months" [value]="month.value">
+                {{month.viewValue}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="dob-year">
+            <mat-label>Year (yyyy)</mat-label>
+            <input matInput [(ngModel)]="user.dob_year" name="dob_year">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput [(ngModel)]="user.email" name="email" type="email" required>
+      </mat-form-field>
+
+      <div class="language-row">
+        <label class="language-label">Language for email</label>
+        <mat-radio-group [(ngModel)]="user.language" name="language">
+          <mat-radio-button value="english">English</mat-radio-button>
+          <mat-radio-button value="french">French</mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <!-- Username and Password -->
+      <h2>Pick a username and password</h2>
+      <mat-form-field appearance="outline">
+        <mat-label>Username</mat-label>
+        <input matInput [(ngModel)]="user.username" name="username" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput [(ngModel)]="user.password" name="password" type="password" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Re-enter your password</mat-label>
+        <input matInput [(ngModel)]="user.re_password" name="re_password" type="password" required>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" class="continue-button">Continue</button>
+    </form>
+
+    <div class="signin-section">
+      <h2>Already have an ID?</h2>
+      <a routerLink="/login" mat-stroked-button>Sign In Instead</a>
+    </div>
+    
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+  </div>
+</div>

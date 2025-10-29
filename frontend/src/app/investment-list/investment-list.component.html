@@ -1,0 +1,63 @@
+<div class="investment-list-container mat-elevation-z8">
+  <div class="table-header">
+    <span>Portfolio Value: {{calculateTotalMarketValue() | currency}}</span>
+    <span>Today's Gain: {{calculateTodaysGain() | currency}}</span>
+    <span>Total Gain: {{calculateTotalGainPercent() | percent:'1.2-2'}}</span>
+    <span class="flex-spacer"></span>
+    <span>Quotes Updated: {{quotesUpdatedDate | date:'medium'}}</span>
+  </div>
+
+  <table mat-table [dataSource]="investments" class="investment-table">
+
+    <!-- Symbol Column -->
+    <ng-container matColumnDef="symbol">
+      <th mat-header-cell *matHeaderCellDef> Symbol </th>
+      <td mat-cell *matCellDef="let element"> 
+        <div>{{element.symbol}}</div>
+        <div class="sub-text">{{element.name}}</div>
+      </td>
+    </ng-container>
+
+    <!-- Market Value Column -->
+    <ng-container matColumnDef="marketValue">
+      <th mat-header-cell *matHeaderCellDef> Market Value </th>
+      <td mat-cell *matCellDef="let element"> {{element.marketValue | currency}} </td>
+    </ng-container>
+
+    <!-- Gain Column -->
+    <ng-container matColumnDef="gain">
+      <th mat-header-cell *matHeaderCellDef> Gain </th>
+      <td mat-cell *matCellDef="let element" [ngClass]="{'positive-gain': element.gain > 0, 'negative-gain': element.gain < 0}">
+        <div>{{element.gain | currency}}</div>
+        <div class="sub-text">{{element.gainPercent | percent}}</div>
+      </td>
+    </ng-container>
+
+    <!-- Cost Basis Column -->
+    <ng-container matColumnDef="costBasis">
+      <th mat-header-cell *matHeaderCellDef> Cost Basis </th>
+      <td mat-cell *matCellDef="let element"> {{element.costBasis | currency}} </td>
+    </ng-container>
+
+    <!-- 52-Week High/Low -->
+    <ng-container matColumnDef="fiftyTwoWeek">
+      <th mat-header-cell *matHeaderCellDef> 52-Week High / Low </th>
+      <td mat-cell *matCellDef="let element">
+        <div>{{element.fiftyTwoWeekHigh | currency}}</div>
+        <div class="sub-text">{{element.fiftyTwoWeekLow | currency}}</div>
+      </td>
+    </ng-container>
+
+    <!-- Actions Column -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let element">
+        <button mat-icon-button><mat-icon>edit</mat-icon></button>
+        <button mat-icon-button color="warn"><mat-icon>delete</mat-icon></button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

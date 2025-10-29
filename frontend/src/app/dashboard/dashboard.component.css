@@ -1,0 +1,20 @@
+.dashboard-content {
+  padding: 20px;
+}
+
+.welcome-container {
+  text-align: center;
+  padding: 40px;
+  margin-top: 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.welcome-container h2 {
+  color: #c77e2f; /* Orange color for the welcome message */
+  font-weight: 500;
+}
+
+.action-buttons button {
+  margin: 0 10px;
+}

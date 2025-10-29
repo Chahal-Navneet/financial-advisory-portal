@@ -1,0 +1,104 @@
+services:
+  user-service:
+    build:
+      context: .
+      dockerfile: ./user-service/Dockerfile
+    ports:
+      - "8001:8000"
+    environment:
+      - DATABASE_URL=postgresql://user:password@db/user_db
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./user-service/app:/usr/src/app/app
+
+  db:
+    image: postgres:13
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=user_db
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d user_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:6
+    ports:
+      - "6379:6379"
+
+  portfolio-service:
+    build:
+      context: ./portfolio-service
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002"
+    environment:
+      - PYTHONPATH=/
+      - DATABASE_URL=postgresql://user:password@portfolio_db/portfolio_db
+    depends_on:
+      portfolio_db:
+        condition: service_healthy
+    volumes:
+      - ./portfolio-service/app:/app
+    env_file:
+      - ./portfolio-service/.env
+
+  portfolio_db:
+    image: postgres:13
+    volumes:
+      - portfolio_postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=portfolio_db
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d portfolio_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  advisor-service:
+    build:
+      context: ./advisor-service
+      dockerfile: Dockerfile
+    ports:
+      - "8003:8003"
+    environment:
+      - PYTHONPATH=/
+      - DATABASE_URL=postgresql://user:password@advisor_db/advisor_db
+    depends_on:
+      advisor_db:
+        condition: service_healthy
+    volumes:
+      - ./advisor-service/app:/app
+
+  advisor_db:
+    image: postgres:13
+    volumes:
+      - advisor_postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=advisor_db
+    ports:
+      - "5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d advisor_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  portfolio_postgres_data:
+  advisor_postgres_data:

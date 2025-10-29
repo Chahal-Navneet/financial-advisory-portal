@@ -1,0 +1,15 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button>
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>Financial Advisory Portal</span>
+  <span class="spacer"></span>
+  <button mat-button [matMenuTriggerFor]="userMenu" *ngIf="user">
+    <mat-icon>account_circle</mat-icon>
+    {{ user.name }}
+  </button>
+  <mat-menu #userMenu="matMenu">
+    <button mat-menu-item>Profile</button>
+    <button mat-menu-item (click)="logout()">Sign Out</button>
+  </mat-menu>
+</mat-toolbar>

@@ -1,0 +1,20 @@
+<div class="dashboard-content">
+  <mat-tab-group>
+    <mat-tab label="Stocks"></mat-tab>
+    <mat-tab label="Stock Funds"></mat-tab>
+    <mat-tab label="Bond Funds"></mat-tab>
+  </mat-tab-group>
+
+  <div *ngIf="!portfolio || !portfolio.assets || portfolio.assets.length === 0" class="welcome-container">
+    <h2>Welcome Rob Berger</h2>
+    <p>To get started tracking your investments, click the "New Investment" button to add a new investment. Or click the "Import" button to import from a file.</p>
+    <div class="action-buttons">
+      <button mat-flat-button color="primary" (click)="openAddInvestmentDialog()">New Investment</button>
+      <button mat-flat-button>Import</button>
+    </div>
+  </div>
+
+  <div *ngIf="portfolio && portfolio.assets && portfolio.assets.length > 0">
+    <app-investment-list [portfolio]="portfolio"></app-investment-list>
+  </div>
+</div>

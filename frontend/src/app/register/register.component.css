@@ -1,0 +1,154 @@
+:host {
+  display: block;
+  background-color: #fff;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.register-page-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.register-form-section {
+  flex: 1 1 60%;
+  padding: 40px 80px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.register-image-section {
+  flex: 1 1 40%;
+  background-image: url('https://images.unsplash.com/photo-1507725954473-d35f86107272?q=80&w=1974&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+}
+
+h1 {
+  font-family: 'Georgia', serif;
+  font-size: 32px;
+  font-weight: normal;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+h2 {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  font-weight: normal;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  color: #333;
+  border-top: 1px solid #eee;
+  padding-top: 30px;
+}
+
+.subtitle, .description {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.description a {
+  color: #007bff;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.dob-row {
+  margin-bottom: 20px;
+}
+
+.dob-label {
+  display: block;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.dob-fields {
+  display: flex;
+  gap: 15px;
+}
+
+.dob-day, .dob-year {
+  flex: 1 1 20%;
+}
+
+.dob-month {
+  flex: 1 1 60%;
+}
+
+.language-row {
+  margin: 20px 0;
+}
+
+.language-label {
+  display: block;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+mat-radio-button {
+  margin-right: 20px;
+}
+
+.continue-button {
+  width: auto;
+  padding: 10px 40px;
+  font-size: 16px;
+  background-color: #9c88ff; /* Lilac */
+  color: white;
+  margin-top: 20px;
+  text-transform: uppercase;
+}
+
+.signin-section {
+  margin-top: 40px;
+  border-top: 1px solid #eee;
+  padding-top: 30px;
+}
+
+.signin-section h2 {
+  font-size: 20px;
+  border-top: none;
+  padding-top: 0;
+}
+
+.signin-section a {
+  width: auto;
+  padding: 10px 30px;
+  font-size: 16px;
+  border-width: 2px;
+}
+
+.error-message {
+  color: #f44336;
+  margin-top: 16px;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .register-page-container {
+    flex-direction: column;
+  }
+  .register-image-section {
+    display: none; /* Hide image on smaller screens */
+  }
+  .register-form-section {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 576px) {
+  .register-form-section {
+    padding: 20px;
+  }
+  .dob-fields {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,51 @@
+<div class="login-page-container">
+  <div class="login-form-container">
+    <h1>Sign in</h1>
+    <p class="subtitle">Please fill out everything.</p>
+    
+    <form (ngSubmit)="login()" autocomplete="off">
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput [(ngModel)]="credentials.email" name="email" type="email" required autocomplete="off">
+      </mat-form-field>
+      
+      <div class="form-row">
+        <mat-checkbox class="remember-me-checkbox">Remember username</mat-checkbox>
+      </div>
+
+
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput [(ngModel)]="credentials.password" name="password" type="password" required autocomplete="off">
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" class="signin-button">Sign in</button>
+    </form>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div class="signup-section">
+      <h2>Don't have an ID?</h2>
+      <a routerLink="/register" mat-stroked-button color="primary" class="setup-id-button">Set up an ID</a>
+    </div>
+  </div>
+
+  <div class="sidebar-container">
+    <div class="sidebar-content">
+      <h3>You will be able to access</h3>
+      <ul>
+        <li>Portfolio Management</li>
+        <li>Financial Reports</li>
+        <li>Advisor Chat & Scheduling</li>
+        <li>Investment Tracking</li>
+      </ul>
+      <mat-divider></mat-divider>
+      <div class="sidebar-links">
+        <p>Looking to sign in as an Advisor?</p>
+        <a href="#">Advisor sign in</a>
+      </div>
+    </div>
+  </div>
+</div>
